@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}خانه{% endblock %}
+{% block content %}
+<div class="grid">
+  <div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+      {% for post in posts %}
+      <div class="card post-card">
+        <div class="post-thumb">
+          {% if post.images %}
+            <img src="{{ url_for('static', filename='uploads/' ~ post.images[0].filename) }}" alt="تصویر پست">
+          {% else %}
+            <span class="muted">بدون تصویر</span>
+          {% endif %}
+        </div>
+        <h3 class="post-title">{{ post.title }}</h3>
+        <div class="muted">انتشار: {{ post.created_at.strftime('%Y-%m-%d %H:%M') }} | بازدید: {{ post.views or 0 }}</div>
+        <p>{{ post.content[:140] }}{% if post.content|length > 140 %}...{% endif %}</p>
+        <div class="actions">
+          <a href="{{ url_for('view_post', post_id=post.id) }}" class="btn">خواندن بیشتر</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="card">
+      <h4>پربازدیدترین‌ها</h4>
+      {% for p in most_viewed %}
+        <a href="{{ url_for('view_post', post_id=p.id) }}">• {{ p.title }}</a>
+      {% endfor %}
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h4>تازه‌ترین پست‌ها</h4>
+      {% for p in latest_posts %}
+        <a href="{{ url_for('view_post', post_id=p.id) }}">• {{ p.title }}</a>
+      {% endfor %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

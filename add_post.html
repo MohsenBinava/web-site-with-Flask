@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}افزودن پست{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px;margin:auto">
+  <h2>افزودن پست جدید</h2>
+  <form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    {{ form.title(label="عنوان",placeholder="عنوان") }}
+    {{ form.content(label="محتوا", rows=5,placeholder="محتوا") }}
+    <label class="muted">تصاویر (چندتایی)</label>
+    <input type="file" name="images" multiple>
+    {{ form.submit(class="btn") }}
+  </form>
+</div>
+{% endblock %}

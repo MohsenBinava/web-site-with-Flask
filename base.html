@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}سایت من{% endblock %}</title>
+  <style>
+    body {
+      font-family:'Tahoma',sans-serif;
+      direction:rtl;
+      background:#f5f5f5;
+      color:#333;
+      margin:0;
+    }
+    header {
+      background:#333;
+      color:#fff;
+      padding:10px 20px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    header a {
+      color:#fff;
+      text-decoration:none;
+      margin:0 6px;
+      transition:color .25s;
+    }
+    header a:hover {
+      color:#ff69b4;
+    }
+    .btn {
+      background:#4CAF50;
+      color:#fff !important;
+      padding:8px 14px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      transition:.25s;
+      text-decoration:none;
+      display:inline-block;
+    }
+    .btn:hover {
+      background:#ff69b4;
+      color:#fff !important;
+    }
+    input,textarea,select {
+      box-shadow:0 2px 5px rgba(0,0,0,.12);
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ddd;
+      width:100%;
+      box-sizing:border-box;
+      margin-bottom:10px;
+      background:#fff;
+    }
+    .container {
+      max-width:1100px;
+      margin:0 auto;
+      padding:18px;
+    }
+    .grid {
+      display:grid;
+      grid-template-columns: 80% 20%; /* 18% برای سایدبار */
+      gap:20px;
+    }
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns:1fr; /* در موبایل سایدبار بیفته زیر */
+      }
+    }
+    .card {
+      background:#fff;
+      border-radius:12px;
+      box-shadow:0 6px 16px rgba(0,0,0,.08);
+      padding:16px;
+    }
+    .post-card {
+      display:flex;
+      flex-direction:column;
+      height:100%;
+    }
+    .post-thumb {
+      height:220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#fafafa;
+      border-radius:10px;
+      overflow:hidden;
+      margin-bottom:10px;
+    }
+    .post-thumb img {
+      max-height:100%;
+      max-width:100%;
+      display:block;
+      margin:auto;
+    }
+    .post-title {
+      margin:.2rem 0 .4rem 0;
+    }
+    .muted {
+      color:#777;
+      font-size:.9rem;
+    }
+    .sidebar a {
+      display:block;
+      margin-bottom:8px;
+      padding:6px 10px;
+      background:#f9f9f9;
+      border-radius:6px;
+      text-decoration:none;
+      transition:.25s;
+    }
+    .sidebar a:hover {
+      background:#ff69b4;
+      color:#fff;
+    }
+    footer {
+      background:#333;
+      color:#fff;
+      text-align:center;
+      padding:14px;
+      margin-top:28px;
+    }
+    .actions {
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .badge {
+      background:#eee;
+      border-radius:20px;
+      padding:6px 12px;
+      font-size:.85rem;
+      display:inline-block;
+      margin:4px;
+    }
+    .nav-right {
+      margin-right:auto;
+    }
+  </style>
+  <script defer src="{{ url_for('static', filename='main.js') }}"></script>
+</head>
+<body>
+<header>
+  <a href="{{ url_for('home') }}" class="btn">خانه</a>
+  <a href="{{ url_for('about') }}">درباره ما</a>
+  <a href="{{ url_for('contact') }}">تماس با ما</a>
+  <div class="nav-right">
+    {% if session.get('admin') %}
+      <a href="{{ url_for('admin_dashboard') }}" class="btn">پنل ادمین</a>
+      <a href="{{ url_for('admin_logout') }}" class="btn">خروج ادمین</a>
+    {% elif session.get('user_id') %}
+      <span>سلام {{ session.get('username') }}</span>
+      <a href="{{ url_for('user_logout') }}" class="btn">خروج</a>
+    {% else %}
+      <a href="{{ url_for('user_login') }}" class="btn">ورود</a>
+      <a href="{{ url_for('register') }}" class="btn">ثبت نام</a>
+      <a href="{{ url_for('admin_login') }}" class="btn">ورود ادمین</a>
+    {% endif %}
+  </div>
+</header>
+
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="card" style="margin-bottom:12px">
+        {% for cat, msg in messages %}
+          <div class="badge">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer>تمام حقوق محفوظ است © {{ current_year }}</footer>
+</body>
+</html>

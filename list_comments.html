@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}مدیریت نظرات{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>نظرات</h2>
+  {% for c in comments %}
+    <div class="card" style="margin-bottom:10px">
+      <div><strong>{{ c.user_name }}</strong> <span class="muted">| پست #{{ c.post_id }} | {{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</span></div>
+      <p>{{ c.content }}</p>
+    </div>
+  {% else %}
+    <div class="muted">نظری ثبت نشده.</div>
+  {% endfor %}
+</div>
+{% endblock %}

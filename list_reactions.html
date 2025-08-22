@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}مدیریت واکنش‌ها{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>واکنش‌ها</h2>
+  {% for r in reactions %}
+    <div class="card" style="margin-bottom:10px">
+      <div>نوع: {{ r.type }} | پست #{{ r.post_id }} | کاربر: {{ r.user_id or "مهمان" }}</div>
+    </div>
+  {% else %}
+    <div class="muted">واکنشی ثبت نشده.</div>
+  {% endfor %}
+</div>
+{% endblock %}

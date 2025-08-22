@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}تماس با ما{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px;margin:auto">
+  <h2>تماس با ما</h2>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    {{ form.name(label="نام",placeholder="نام") }} 
+    {{ form.email(label="ایمیل",placeholder="ایمیل") }}
+    {{ form.message(label="پیام", rows=5,placeholder="پیام") }}
+    {{ form.submit(class="btn") }}
+  </form>
+</div>
+{% endblock %}

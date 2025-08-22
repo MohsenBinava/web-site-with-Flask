@@ -1,0 +1,18 @@
+body { direction: rtl; font-family: 'Vazir', sans-serif; background-color: #f5f5f5; }
+.card, form { background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); margin-bottom: 15px;}
+.btn { border-radius: 6px; }
+img.img-thumbnail { max-height: 150px; margin: 5px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 85% 15%; /* 15% برای سایدبار */
+  gap: 20px;
+}
+
+/* اطمینان از اینکه سایدبار همیشه ستون دوم باشه */
+.content {
+  grid-column: 1;
+}
+.sidebar {
+  grid-column: 2;
+}

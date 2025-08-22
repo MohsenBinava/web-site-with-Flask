@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<div class="grid">
+  <div>
+    <div class="card">
+      <div class="post-thumb" style="height:auto">
+        {% if post.images %}
+          {% for img in post.images %}
+            <img src="{{ url_for('static', filename='uploads/' ~ img.filename) }}" alt="تصویر" style="max-height:320px;margin-bottom:8px">
+          {% endfor %}
+        {% endif %}
+      </div>
+      <h2>{{ post.title }}</h2>
+      <div class="muted">انتشار: {{ post.created_at.strftime('%Y-%m-%d %H:%M') }} | بازدید: {{ post.views or 0 }}</div>
+      <p style="margin-top:8px">{{ post.content }}</p>
+
+      <div class="actions" style="margin-top:10px">
+        <button class="btn react-btn" data-id="{{ post.id }}" data-type="like">👍 <span class="cnt-like">{{ likes }}</span></button>
+        <button class="btn react-btn" data-id="{{ post.id }}" data-type="dislike">👎 <span class="cnt-dislike">{{ dislikes }}</span></button>
+        <button class="btn react-btn" data-id="{{ post.id }}" data-type="heart">❤️ <span class="cnt-heart">{{ hearts }}</span></button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>نظرات</h3>
+      {% for c in post.comments %}
+        <div style="background:#fafafa;border-radius:8px;padding:10px;margin-bottom:8px">
+          <strong>{{ c.user_name }}</strong> <span class="muted">| {{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+          <p style="margin:6px 0 0 0">{{ c.content }}</p>
+        </div>
+      {% else %}
+        <div class="muted">هنوز نظری ثبت نشده.</div>
+      {% endfor %}
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>ثبت نظر</h3>
+      <form method="POST">
+        {{ form.hidden_tag() }}
+        {{ form.content(rows=3) }}
+        {{ form.submit(class="btn") }}
+      </form>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="card">
+      <h4>پربازدیدترین‌ها</h4>
+      {% for p in most_viewed %}
+        <a href="{{ url_for('view_post', post_id=p.id) }}">• {{ p.title }}</a>
+      {% endfor %}
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h4>تازه‌ترین پست‌ها</h4>
+      {% for p in latest_posts %}
+        <a href="{{ url_for('view_post', post_id=p.id) }}">• {{ p.title }}</a>
+      {% endfor %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

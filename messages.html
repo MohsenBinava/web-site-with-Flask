@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}لیست پیام‌ها{% endblock %}
+
+{% block content %}
+<h1>📩 لیست پیام‌های دریافتی</h1>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>نام</th>
+            <th>ایمیل</th>
+            <th>پیام</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for msg in messages %}
+        <tr>
+            <td>{{ msg.name }}</td>
+            <td>{{ msg.email }}</td>
+            <td>{{ msg.message }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

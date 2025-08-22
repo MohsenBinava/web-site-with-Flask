@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}ویرایش پست{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px;margin:auto">
+  <h2>ویرایش پست</h2>
+  <form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    {{ form.title(label="عنوان",placeholder="عنوان") }}
+    {{ form.content(label="محتوا", rows=5,placeholder="محتوا") }}
+    <label class="muted">افزودن تصاویر جدید (اختیاری)</label>
+    <input type="file" name="images" multiple>
+    {{ form.submit(class="btn") }}
+  </form>
+  {% if post.images %}
+    <div style="margin-top:12px">
+      <div class="muted">تصاویر فعلی:</div>
+      {% for img in post.images %}
+        <img src="{{ url_for('static', filename='uploads/' ~ img.filename) }}" style="max-height:100px;margin:4px;border-radius:6px">
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

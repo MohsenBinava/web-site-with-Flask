@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}پیام‌ها{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>پیام‌های دریافتی</h2>
+  {% for m in messages %}
+    <div class="card" style="margin-bottom:10px">
+      <strong>{{ m.name }}</strong> <span class="muted">| {{ m.email }} | {{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+      <p>{{ m.message }}</p>
+      <a href="{{ url_for('delete_message', msg_id=m.id) }}" class="btn" onclick="return confirm('حذف شود؟')">حذف</a>
+    </div>
+  {% else %}
+    <div class="muted">پیامی موجود نیست.</div>
+  {% endfor %}
+</div>
+{% endblock %}
